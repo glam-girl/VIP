@@ -230,7 +230,7 @@
         <div class="text-center mb-12">
             <span class="text-xs uppercase tracking-widest text-amber-400 font-bold bg-amber-400/10 px-3 py-1.5 rounded-full border border-amber-400/20">सुरक्षित भुगतान</span>
             <h2 class="serif-title text-3xl md:text-5xl font-bold mt-4 leading-tight">अपना VIP पास अनलॉक करें — केवल <span class="px-3 py-1 mx-1 rounded-xl bg-amber-500/20 border-2 border-amber-400 text-amber-300 font-black shadow-lg shadow-amber-500/20">₹1</span></h2>
-            <p class="text-zinc-400 text-sm mt-3 max-w-md mx-auto">नीचे दिए गए बटन से <span class="text-amber-300 font-extrabold">₹1</span> का UPI भुगतान पूरा करें, फिर अपनी रसीद का <strong class="text-white">12-अंकों का UPI UTR / Transaction ID</strong> डालकर ऐप्स अनलॉक करें।</p>
+            <p class="text-zinc-400 text-sm mt-3 max-w-md mx-auto">नीचे दिए गए बटन से <span class="text-amber-300 font-extrabold">₹1</span> का UPI भुगतान पूरा करें, भुगतान के बाद वापस आकर डाउनलोड लिंक खुल जाएंगे।</p>
         </div>
 
         <div class="flex justify-center items-center">
@@ -242,32 +242,13 @@
                     <span class="w-2.5 h-2.5 bg-amber-500 rounded-full"></span>
                     भुगतान पूरा करें (<span class="text-amber-300 font-black">₹1</span>)
                 </h3>
-                <div class="p-6 sm:p-8 bg-zinc-900 rounded-2xl border border-zinc-800 flex flex-col items-center gap-5">
+                <div class="p-6 sm:p-8 bg-zinc-900 rounded-2xl border border-zinc-800 flex flex-col items-center gap-4">
                     <a href="https://rzp.io/rzp/ptJqUwmT" target="_blank" rel="noopener noreferrer" style="color:#ffffff; background:linear-gradient(90deg,#dc2626,#db2777,#d97706); width:100%; max-width:350px; border-radius:30px; font-size:20px; font-weight:bold; padding:18px 20px; display:inline-block; text-decoration:none; border:2px solid #fbbf24;" class="shadow-lg shadow-red-600/30 hover:opacity-95 transition-all">
                         ₹1 में अनलॉक करें: <span style="background:rgba(0,0,0,0.45); color:#fde047; padding:2px 10px; border-radius:12px; font-size:24px; font-weight:900; border:1px solid #fde047;">₹1</span>
                     </a>
-
-                    <div class="w-full pt-4 border-t border-zinc-800 text-left space-y-3">
-                        <label for="utr-input" class="block text-xs font-bold text-amber-400 uppercase tracking-wider">
-                            भुगतान के बाद 12-अंकों का UPI UTR / Transaction ID दर्ज करें:
-                        </label>
-                        <input
-                            id="utr-input"
-                            type="text"
-                            inputmode="numeric"
-                            maxlength="18"
-                            placeholder="उदाहरण: 634819204512"
-                            oninput="cleanUtrInput(this)"
-                            class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-amber-400 focus:outline-none text-white text-sm tracking-widest font-mono"
-                        />
-                        <button
-                            type="button"
-                            onclick="verifyUtrAndUnlock()"
-                            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-red-600 hover:opacity-95 text-white font-extrabold text-sm uppercase tracking-wider transition-all shadow-lg"
-                        >
-                            UTR दर्ज करें और डाउनलोड अनलॉक करें
-                        </button>
-                    </div>
+                    <button type="button" onclick="confirmPaymentUnlock()" class="text-xs text-amber-300 hover:text-amber-200 underline underline-offset-4">
+                        भुगतान हो गया? लिंक अनलॉक करें
+                    </button>
                 </div>
                 <p class="text-[10px] text-zinc-500 mt-6 flex items-center justify-center gap-1">
                     <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"></path></svg>
@@ -290,7 +271,7 @@
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                     </div>
                     <h4 class="text-xl font-bold text-white mb-2">लिंक्स अभी लॉक हैं</h4>
-                    <p class="text-zinc-400 text-xs md:text-sm max-w-sm mb-6">गूगल प्ले स्टोर के वेरीफाइड डाउनलोड लिंक्स को तुरंत अनलॉक करने के लिए <span class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/60 text-amber-300 font-black">₹1</span> भुगतान के बाद अपना 12-अंकों का UPI UTR / Transaction ID दर्ज करें।</p>
+                    <p class="text-zinc-400 text-xs md:text-sm max-w-sm mb-6">गूगल प्ले स्टोर के वेरीफाइड डाउनलोड लिंक्स को तुरंत अनलॉक करने के लिए <span class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/60 text-amber-300 font-black">₹1</span> भुगतान पूरा करें और वापस पेज पर आएं।</p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 opacity-40 select-none pointer-events-none" id="unlocked-apps-list">
                     <div class="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 text-center flex flex-col justify-between shadow-lg">
@@ -328,53 +309,11 @@
         }
         function closeCustomAlert() { document.getElementById("custom-alert").classList.add("hidden"); }
 
-        function cleanUtrInput(inputElement) {
-            if (!inputElement) return;
-            inputElement.value = inputElement.value.replace(/\D/g, "").slice(0, 12);
-        }
-
-        function isValidUpiUtr(utr) {
-            if (!/^\d{12}$/.test(utr)) return false;
-            if (/^[0]/.test(utr)) return false;
-            if (/^(\d)\1{11}$/.test(utr)) return false;
-
-            const dummySequences = new Set([
-                "123456789012",
-                "234567890123",
-                "987654321098",
-                "112233445566",
-                "121212121212",
-                "102030405060",
-                "111111111112",
-                "123456123456"
-            ]);
-            if (dummySequences.has(utr)) return false;
-
-            const uniqueDigits = new Set(utr.split("")).size;
-            if (uniqueDigits < 3) return false;
-
-            return true;
-        }
-
-        function verifyUtrAndUnlock() {
-            const utrInput = document.getElementById("utr-input");
-            const cleanedUtr = utrInput ? utrInput.value.replace(/\D/g, "").trim() : "";
-
-            if (!cleanedUtr) {
-                showCustomAlert("कृपया आगे बढ़ने के लिए अपना 12-अंकों का UPI UTR / Transaction ID दर्ज करें।");
-                return;
-            }
-
-            if (!isValidUpiUtr(cleanedUtr)) {
-                showCustomAlert("अमान्य UTR नंबर! कृपया अपने UPI ऐप (GPay/PhonePe/Paytm) की रसीद से सही 12-अंकों का UPI UTR / Transaction ID दर्ज करें।");
-                return;
-            }
-
+        function confirmPaymentUnlock() {
             try {
-                localStorage.setItem(UNLOCK_STORAGE_KEY, cleanedUtr);
+                localStorage.setItem(UNLOCK_STORAGE_KEY, "paid");
             } catch (e) {}
-
-            executeUnlock(false);
+            executeUnlock(true);
         }
 
         function executeUnlock(shouldScroll = true) {
@@ -396,12 +335,17 @@
         }
 
         (function restoreUnlockState() {
+            const params = new URLSearchParams(window.location.search);
+            const returnedFromPayment = params.get("unlocked") === "1";
             try {
-                const savedUtr = localStorage.getItem(UNLOCK_STORAGE_KEY);
-                if (savedUtr && isValidUpiUtr(savedUtr)) {
-                    executeUnlock(false);
+                const saved = localStorage.getItem(UNLOCK_STORAGE_KEY);
+                if (returnedFromPayment || saved === "paid" || (saved && /^\d{12}$/.test(saved))) {
+                    localStorage.setItem(UNLOCK_STORAGE_KEY, "paid");
+                    executeUnlock(returnedFromPayment);
                 }
-            } catch (e) {}
+            } catch (e) {
+                if (returnedFromPayment) executeUnlock(returnedFromPayment);
+            }
         })();
     </script>
 </body>
