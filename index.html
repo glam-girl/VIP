@@ -235,7 +235,7 @@
         <div class="text-center mb-12">
             <span class="text-xs uppercase tracking-widest text-amber-400 font-bold bg-amber-400/10 px-3 py-1.5 rounded-full border border-amber-400/20">सुरक्षित भुगतान</span>
             <h2 class="serif-title text-3xl md:text-5xl font-bold mt-4 leading-tight">अपना VIP पास अनलॉक करें — केवल <span class="px-3 py-1 mx-1 rounded-xl bg-amber-500/20 border-2 border-amber-400 text-amber-300 font-black shadow-lg shadow-amber-500/20">₹33</span></h2>
-            <p class="text-zinc-400 text-sm mt-3 max-w-md mx-auto">नीचे दिए गए बटन से <span class="text-amber-300 font-extrabold">₹33</span> का UPI भुगतान पूरा करें, भुगतान के बाद वापस आकर डाउनलोड लिंक खुल जाएंगे।</p>
+            <p class="text-zinc-400 text-sm mt-3 max-w-md mx-auto">नीचे दिए गए बटन से <span class="text-amber-300 font-extrabold">₹33</span> का UPI भुगतान पूरा करें, भुगतान के बाद आप सीधे अनलॉक डाउनलोड लिंक पर पहुंच जाएंगे।</p>
         </div>
 
         <div class="flex justify-center items-center">
@@ -251,9 +251,9 @@
                     <div class="rzp-button-wrap w-full">
                         <form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UIQ38R6r8pTHHB" async></script></form>
                     </div>
-                    <button type="button" onclick="confirmPaymentUnlock()" class="text-xs text-amber-300 hover:text-amber-200 underline underline-offset-4">
-                        भुगतान हो गया? लिंक अनलॉक करें
-                    </button>
+                    <p class="text-xs text-zinc-400">
+                        भुगतान के बाद ऑटो-रीडायरेक्ट होकर नीचे के ऐप्स अपने आप अनलॉक हो जाएंगे।
+                    </p>
                 </div>
                 <p class="text-[10px] text-zinc-500 mt-6 flex items-center justify-center gap-1">
                     <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"></path></svg>
@@ -276,7 +276,7 @@
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                     </div>
                     <h4 class="text-xl font-bold text-white mb-2">लिंक्स अभी लॉक हैं</h4>
-                    <p class="text-zinc-400 text-xs md:text-sm max-w-sm mb-6">गूगल प्ले स्टोर के वेरीफाइड डाउनलोड लिंक्स को तुरंत अनलॉक करने के लिए <span class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/60 text-amber-300 font-black">₹33</span> भुगतान पूरा करें और वापस पेज पर आएं।</p>
+                    <p class="text-zinc-400 text-xs md:text-sm max-w-sm mb-6">गूगल प्ले स्टोर के वेरीफाइड डाउनलोड लिंक्स को अनलॉक करने के लिए <span class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/60 text-amber-300 font-black">₹33</span> भुगतान पूरा करें और रीडायरेक्ट होकर वापस आएं।</p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 opacity-40 select-none pointer-events-none" id="unlocked-apps-list">
                     <div class="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 text-center flex flex-col justify-between shadow-lg">
@@ -305,7 +305,7 @@
     </footer>
 
     <script>
-        const UNLOCK_STORAGE_KEY = "dramavip_utr_unlocked_v1";
+        const UNLOCK_STORAGE_KEY = "dramavip_paid_v1";
 
         function showCustomAlert(message) {
             const alertModal = document.getElementById("custom-alert");
@@ -314,14 +314,7 @@
         }
         function closeCustomAlert() { document.getElementById("custom-alert").classList.add("hidden"); }
 
-        function confirmPaymentUnlock() {
-            try {
-                localStorage.setItem(UNLOCK_STORAGE_KEY, "paid");
-            } catch (e) {}
-            executeUnlock(true);
-        }
-
-        function executeUnlock(shouldScroll = true) {
+        function executeUnlock(shouldScroll = false) {
             const shield = document.getElementById("overlay-shield");
             const appsList = document.getElementById("unlocked-apps-list");
             if (appsList) {
@@ -343,13 +336,16 @@
             const params = new URLSearchParams(window.location.search);
             const returnedFromPayment = params.get("unlocked") === "1";
             try {
-                const saved = localStorage.getItem(UNLOCK_STORAGE_KEY);
-                if (returnedFromPayment || saved === "paid" || (saved && /^\d{12}$/.test(saved))) {
+                if (returnedFromPayment) {
                     localStorage.setItem(UNLOCK_STORAGE_KEY, "paid");
-                    executeUnlock(returnedFromPayment);
+                    executeUnlock(true);
+                    return;
+                }
+                if (localStorage.getItem(UNLOCK_STORAGE_KEY) === "paid") {
+                    executeUnlock(false);
                 }
             } catch (e) {
-                if (returnedFromPayment) executeUnlock(returnedFromPayment);
+                if (returnedFromPayment) executeUnlock(true);
             }
         })();
     </script>
